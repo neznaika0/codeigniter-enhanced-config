@@ -1,0 +1,56 @@
+{
+    "name": "neznaika0/codeigniter-enhanced-config",
+    "description": "Advanced features configuration settings",
+    "type": "library",
+    "require": {
+        "php": "^8.2"
+    },
+    "require-dev": {
+        "codeigniter/coding-standard": "^1.7",
+        "codeigniter/phpstan-codeigniter": "^1.5",
+        "codeigniter4/framework": "^4.7",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "^2.0",
+        "phpstan/phpstan-strict-rules": "^2.0",
+        "phpunit/phpunit": "^12"
+    },
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Neznaika0\\CodeIgniterEnhancedConfig\\": ["src/", "tests/src/"]
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+          "Tests\\Support\\": "tests/_support"
+        }
+    },
+    "authors": [
+        {
+            "name": "neznaika0",
+            "email": "ozornick.ks@gmail.com"
+        }
+    ],
+    "minimum-stability": "stable",
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "phpstan/extension-installer": true
+        }
+    },
+    "scripts": {
+        "cs": [
+            "Composer\\Config::disableProcessTimeout",
+            "vendor/bin/php-cs-fixer check --ansi --verbose --diff"
+        ],
+        "cs-fix": [
+            "Composer\\Config::disableProcessTimeout",
+            "vendor/bin/php-cs-fixer fix --ansi --verbose --diff"
+        ],
+        "phpstan:baseline": "vendor/bin/phpstan analyse --ansi --generate-baseline=phpstan-baseline.php --allow-empty-baseline",
+        "phpstan:check": "vendor/bin/phpstan analyse --verbose --ansi",
+        "test": "vendor/bin/phpunit"
+    }
+}
